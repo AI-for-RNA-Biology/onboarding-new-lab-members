@@ -9,6 +9,7 @@ Introductory material and some tips and good practices for new lab members.
     - [Environments](#environments)
     - [Remote Computing with VS Code](#remote-computing-with-vs-code)
     - [Port forwarding](#port-forwarding)
+    - [Mounting the UBELIX drive locally](#mounting-the-ubelix-drive-locally)
 - [GitHub](#github)
    - [R Notebooks on GitHub](#r-notebooks-on-github)
 - [Offboarding](#offboarding)
@@ -258,6 +259,23 @@ SINGULARITYENV_PASSWORD=$(whoami) singularity exec \
 > [!NOTE]
 > * `$HOSTNAME` in this case is the compute node where the interactive session is running. `${SLURM_SUBMIT_HOST}` is a special variable that holds the login node name (here for convenience).
 > * In this example we run `rstudio` from a container, but you would run it in the same way from a conda evironment or an HPC module. The main option here is `--www-port $PORT`.
+
+### Mounting the UBELIX drive locally
+It may be convenient to access the UBELIX drive from your local file explorer GUI (browse through folders, open files, transfer small files, etc.).
+
+If you are on a UNIX-based system, use sftp directly in your file explorer:
+```
+sftp://<user>@submit01.unibe.ch/storage/research/dbmr_luisierlab
+```
+If you have Windows, the easiest option is to access `dbmr_luisierlab` with Samba from the Windows Explorer:
+```
+\\resstore.unibe.ch\dbmr_luisierlab
+```
+> [!TIP]
+> Bookmark the location for easy access.
+
+> [!NOTE]
+> You can access the UBELIX drive only behind the UniBe network (LAN or VPN)
 
 ## GitHub
 * Get familiar with `git` and its basic usage. In most cases, each project's repo will be contributed to by one person. Therefore, the student will generally need basic git commands like `status`, `add`, `commit`, and `push`.
