@@ -236,19 +236,39 @@ If you need to launch an interactive visualisation tool (Jupyter, RStudio, etc.)
 ##### 1. Run RStudio from a Singularity image
 Say you want to run RStudio from this container `/storage/research/dbmr_luisierlab/resources/img/R_RStudio/Rocker_rstudio_4.5.1/Rocker_rstudio_4.5.1.sif`.
 
-Launch an interactive session from the login node:
-```
-srun --mem 20G --pty bash
-```
-Run rserver:
-```
-CONTAINER=/storage/research/dbmr_rubin_lab/containers/Rocker_rstudio/Rocker_rstudio_$VER/Rocker_rstudio_$VER.sif
-PORT=${UID:0:5}
+Make a subfolder in your home: `~/rstudio`
 
+Execute this script in an interactive job (`srun`), with the resources you need:
+```
+srun --mem 20G /storage/research/dbmr_luisierlab/resources/img/R_RStudio/launch_rstudio_container.sh
+```
+The script will run RStudio on a custom port and write some useful information and instructions on how to proceed, e.g.:
+```
+/storage/research/dbmr_luisierlab/resources/img/R_RStudio/Rocker_rstudio_4.5.1/Rocker_rstudio_4.5.1.sif will be running at bnode051:16092 
+
+To forward the port to your local machine, run the following command on your local machine: 
+
+ssh -N -f -L 16092:bnode051:16092 user@submit04.unibe.ch 
+
+Once forwarded, go to your browser and type 
+
+localhost:16092 
+
+Use the following credentials to login: 
+
+Username: ... 
+
+Password: ... 
+
+To stop port forwarding, run the following command on your local machine: 
+
+lsof -ti:16092 | xargs kill
+```
+Execute `launch_rstudio_container.sh --help` for options.
+
+Look into `launch_rstudio_container.sh` to see what it's doing. The main part is this:
+```
 echo -e "$CONTAINER will be running at $HOSTNAME:$PORT"
-echo -e "To forward the port to your local machine, run the following command on your local machine: \n
-ssh -N -f -L $PORT:$HOSTNAME:$PORT $(whoami)@${SLURM_SUBMIT_HOST}.unibe.ch"
-echo -e "Once forwarded, go to your browser and type localhost:$PORT"
 
 SINGULARITYENV_PASSWORD=$(whoami) singularity exec \
    --bind run:/run,var-lib-rstudio-server:/var/lib/rstudio-server,database.conf:/etc/rstudio/database.conf,/storage/research/dbmr_luisierlab \
@@ -257,6 +277,7 @@ SINGULARITYENV_PASSWORD=$(whoami) singularity exec \
    --auth-timeout-minutes=0 --auth-stay-signed-in-days=30 --auth-none=0 --auth-pam-helper-path=pam-helper # other rstudio options
 ```
 > [!NOTE]
+> * The port instructions will change every time (based on the user and the compute node).
 > * `$HOSTNAME` in this case is the compute node where the interactive session is running. `${SLURM_SUBMIT_HOST}` is a special variable that holds the login node name (here for convenience).
 > * In this example we run `rstudio` from a container, but you would run it in the same way from a conda evironment or an HPC module. The main option here is `--www-port $PORT`.
 
