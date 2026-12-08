@@ -236,11 +236,11 @@ If you need to launch an interactive visualisation tool (Jupyter, RStudio, etc.)
 ##### 1. Run RStudio from a Singularity image
 Say you want to run RStudio from this container `/storage/research/dbmr_luisierlab/resources/img/R_RStudio/Rocker_rstudio_4.5.1/Rocker_rstudio_4.5.1.sif`.
 
-Make a subfolder in your home: `~/rstudio`
+Make a subfolder in your home: `~/rstudio` (RStudio creates some files and folders; it is better to be in a dedicated location)
 
 Execute this script in an interactive job (`srun`), with the resources you need:
 ```
-srun --mem 20G /storage/research/dbmr_luisierlab/resources/img/R_RStudio/launch_rstudio_container.sh
+srun --nodes 1 --mem 20G /storage/research/dbmr_luisierlab/resources/img/R_RStudio/launch_rstudio_container.sh
 ```
 The script will run RStudio on a custom port and write some useful information and instructions on how to proceed, e.g.:
 ```
@@ -278,8 +278,8 @@ SINGULARITYENV_PASSWORD=$(whoami) singularity exec \
 ```
 > [!NOTE]
 > * The port instructions will change every time (based on the user and the compute node).
-> * `$HOSTNAME` in this case is the compute node where the interactive session is running. `${SLURM_SUBMIT_HOST}` is a special variable that holds the login node name (here for convenience).
-> * In this example we run `rstudio` from a container, but you would run it in the same way from a conda evironment or an HPC module. The main option here is `--www-port $PORT`.
+> * `$HOSTNAME` in this case is the compute node where the interactive session is running. `${SLURM_SUBMIT_HOST}` is a special variable that holds the login node name.
+> * In this example we run `rstudio` from a container, but you would run it in the same way from a conda environment or an HPC module. The main option here is `--www-port $PORT`.
 
 ### Mounting the UBELIX drive locally
 It may be convenient to access the UBELIX drive from your local file explorer GUI (browse through folders, open files, transfer small files, etc.).
