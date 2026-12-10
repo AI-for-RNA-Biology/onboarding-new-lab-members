@@ -12,6 +12,7 @@ Introductory material and some tips and good practices for new lab members.
     - [Port forwarding](#port-forwarding)
     - [Mounting the UBELIX drive locally](#mounting-the-ubelix-drive-locally)
 - [GitHub](#github)
+   - [Individual projects](#individual-projects)
    - [R Notebooks on GitHub](#r-notebooks-on-github)
 - [Offboarding](#offboarding)
 <br/>
@@ -308,6 +309,15 @@ If you have Windows, the easiest option is to access `dbmr_luisierlab` with Samb
 > You can access the UBELIX drive only behind the UniBe network (LAN or VPN)
 
 ## GitHub
+Request membership to the AI-for-RNA-Biology GitHub from the following admins:
+* Raphaëlle Luisier
+* Cédric Vincent-Cuaz
+* Vincent Jung
+* Lisa Fournier
+
+#### Individual projects
+Your work at the AI for RNA Biology lab should be documented in this GitHub organisation. 
+
 * Get familiar with `git` and its basic usage. In most cases, each project's repo will be contributed to by one person. Therefore, the student will generally need basic git commands like `status`, `add`, `commit`, and `push`.
 * Every project's repo **must** contain a **detailed** README that will summarise the project, and describe the content of the repo.
 * The code should be stored in folders, organised by sub-projects or tasks if necessary.
