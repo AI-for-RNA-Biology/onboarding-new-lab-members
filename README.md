@@ -2,6 +2,7 @@
 Introductory material and some tips and good practices for new lab members.
 
 ## Table of Contents
+- [Badges and office key](#badges-and-office-key)
 - [UBELIX HPC](#ubelix-hpc)
     - [Basic usage](#basic-usage)
     - [Working space](#working-space)
@@ -14,6 +15,14 @@ Introductory material and some tips and good practices for new lab members.
    - [R Notebooks on GitHub](#r-notebooks-on-github)
 - [Offboarding](#offboarding)
 <br/>
+
+## Badges and office key
+For those who need access to the offices in Bern, you will need:
+* Office key
+* Campus badge (printing, coffee machine, university services, etc.)
+* Insel badge (access to the Mu35 building **outside** working hours, including exiting the building).
+
+Fill out this [form](https://scibase.dbmr.unibe.ch/application-form/) and follow the instructions.
 
 ## UBELIX HPC
 ### Basic usage
